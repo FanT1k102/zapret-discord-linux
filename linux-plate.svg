@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 450" role="img" aria-labelledby="t d">
+<title id="t">Zapret / Linux. Карта локального сетевого узла.</title>
+<desc id="d">На тёмной графитовой пластине тёплые янтарные дорожки сходятся к рельефному квадратному модулю. Две архитектуры: x86-64 и AArch64.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151a1e"/><stop offset="1" stop-color="#23292b"/></linearGradient>
+ <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#f5d490"/><stop offset=".6" stop-color="#ddb267"/><stop offset="1" stop-color="#b88740"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#75888a" opacity=".34"/></pattern>
+ <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 4h3m1-3h1" fill="none" stroke="#fff" opacity=".04" stroke-width=".7"/></pattern>
+ <clipPath id="scope"><rect x="650" y="46" width="606" height="352" rx="4"/></clipPath>
+</defs>
+<rect width="1280" height="450" rx="18" fill="url(#bg)"/>
+<rect width="1280" height="450" rx="18" fill="url(#grain)"/>
+<rect x="15" y="15" width="1250" height="420" rx="9" stroke="#65716d" stroke-opacity=".46" fill="none"/>
+<g fill="none" stroke="#bca475" stroke-width="1.3"><path d="M28 52V29h23M1228 29h23v23M1251 397v24h-23M51 421H28v-24"/></g>
+<g font-family="DejaVu Sans, sans-serif">
+ <g fill="#e1bb75"><circle cx="67" cy="73" r="5"/><path d="M83 73h33" stroke="#e1bb75" stroke-width="2"/><text x="128" y="79" font-weight="600" font-size="16" letter-spacing="3">NETWORK FIELD NOTES</text></g>
+ <text x="57" y="222" font-size="102" font-weight="700" letter-spacing="-6" fill="#f3f0e4">Zapret</text>
+ <text x="61" y="299" font-size="54" font-weight="500" letter-spacing="-1.7" fill="#d7bb86">для Linux</text>
+ <text x="64" y="352" font-size="20" fill="#b9c3bd">Локальный запуск для Discord и YouTube</text>
+ <g font-family="DejaVu Sans Mono,monospace" font-size="13" fill="#adb9b3" letter-spacing="1.3"><text x="64" y="402">X86_64</text><path d="M148 389v16" stroke="#6b726e"/><text x="167" y="402">AARCH64</text><path d="M265 389v16" stroke="#6b726e"/><text x="284" y="402">NETFILTER</text></g>
+</g>
+<g clip-path="url(#scope)"><rect x="650" y="46" width="606" height="353" fill="url(#grid)"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#606e69" stroke-width="1.4">
+ <path d="M592 349l145-83v-32l92-53M614 373l151-88v-32l77-45M658 374l135-77v-28l83-48M759 365l88-50 37 21 43-25M939 351l62-35 45 26 74-43M1080 286l46 26 129-75M1103 273l33 18 123-71M1091 218l96-56v-26l69-40M1057 195l103-59v-32l77-44M1018 175l103-59V87l73-42M947 148l45-26V96l74-43M921 136l45-26V81l66-37M887 126l41-24V76l64-37M714 94l22 13h34l93 54M674 102l76 44h41l48 27M647 119l82 47h45l41 23"/></g>
+ <g stroke="#dbb56a" stroke-width="2.7">
+ <path d="M649 328l106-61v-31l82-47M785 350l54-31 34 19 53-30M1062 275l56 32 91-52M1069 200l104-61v-29l58-33M916 143l47-27V86l65-38M689 110l55 32h45l57 33"/></g>
+ <g fill="#182020" stroke="#deb56d" stroke-width="2"><circle cx="649" cy="328" r="4"/><circle cx="785" cy="350" r="4"/><circle cx="1209" cy="255" r="4"/><circle cx="1231" cy="77" r="4"/><circle cx="1028" cy="48" r="4"/><circle cx="689" cy="110" r="4"/></g>
+ </g>
+ <g stroke-linejoin="round"><path d="M793 230l156-90 162 95-156 90Z" fill="#101819" opacity=".62"/>
+ <path d="M796 212l154-89 149 87v25l-154 89-149-86Z" fill="#515d59" stroke="#74847d"/><path d="M796 212l149 86 154-88-149-87Z" fill="#8d9790"/><path d="M945 298v26l154-89v-25Z" fill="#354541"/>
+ <path d="M805 203l145-84 143 82v20l-146 85-142-83Z" fill="#ab8652" stroke="#263431"/><path d="M805 203l141 82 147-84-143-82Z" fill="#d4b989"/><path d="M946 285v21l147-85v-20Z" fill="#826d4d"/>
+ <path d="M821 191l129-74 128 74v26l-130 75-127-74Z" fill="#625b49" stroke="#172325"/><path d="M821 191l127 73 130-73-128-74Z" fill="url(#top)" stroke="#fae5b4"/><path d="M948 264v28l130-75v-26Z" fill="#78633f"/>
+ <path d="M839 191l111-64 110 64-112 63Z" fill="none" stroke="#7f693e"/><path d="M861 191l89-51 88 51-90 51Z" fill="none" stroke="#e7c982" stroke-width="2"/>
+ <g transform="matrix(.96,.55,-.96,.55,953,193)" stroke="#4d452e" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-39-11l17 11-17 11M-12 13h26"/><circle cx="30" cy="-13" r="3" fill="#55492f" stroke="none"/></g>
+ </g>
+</g>
+<text x="1218" y="401" fill="#a4aea8" text-anchor="end" font-family="DejaVu Sans Mono,monospace" font-size="12" letter-spacing="2">PLATE L / 01</text>
+</svg>

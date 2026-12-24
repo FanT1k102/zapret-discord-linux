@@ -1,0 +1,68 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
+data="$dir/data"
+source "$data/profile.sh"
+
+[[ $(uname -s) == Linux ]] || fail "Этот запуск предназначен для Linux."
+case $(uname -m) in
+    x86_64) arch=x86_64 ;;
+    aarch64) arch=arm64 ;;
+    *) fail "В архиве есть сборки Linux для x86_64 и aarch64." ;;
+esac
+engine="$dir/bin/$arch/nfqws2"
+parse_options "$@"
+if [[ -n $check_only ]]; then
+    build_profile "$data"
+    "$engine" --intercept=0 "${profile[@]}" >/dev/null
+    printf '%s\n' 'Профили Discord и YouTube прошли проверку.'
+    exit 0
+fi
+[[ $EUID == 0 ]] || fail "Запусти sudo ./start.sh."
+command -v nft >/dev/null || fail "Установи пакет nftables."
+
+table=zapret_discord_local
+queue=42627
+mark=0x40000000
+runtime=$(mktemp -d /run/zapret-discord-local.XXXXXX)
+engine_pid=
+rules_loaded=
+cleanup() {
+    trap - EXIT INT TERM HUP
+    if [[ -n $rules_loaded ]]; then
+        nft delete table inet "$table" || true
+    fi
+    stop_engine
+    rm -rf -- "$runtime"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
+
+if nft list table inet "$table" >/dev/null 2>&1; then
+    fail "Таблица $table уже существует. Проверь, что другая копия остановлена."
+fi
+
+prepare_data
+"$engine" "--qnum=$queue" "--fwmark=$mark" --user=nobody \
+    "--pidfile=$runtime/engine.pid" "${profile[@]}" >/dev/null &
+engine_pid=$!
+wait_for_engine
+
+nft -f - <<RULES
+create table inet $table
+add chain inet $table outgoing { type filter hook output priority mangle; policy accept; }
+add rule inet $table outgoing oifname != "lo" meta mark & $mark == 0 ct direction original tcp dport { $tcp_ports } ct original packets 1-20 counter queue num $queue bypass
+add rule inet $table outgoing oifname != "lo" meta mark & $mark == 0 ct direction original udp dport { $udp_ports } ct original packets 1-10 counter queue num $queue bypass
+RULES
+rules_loaded=1
+
+printf '%s\n' 'Discord и YouTube включены. Ctrl+C — остановить.'
+open_timer
+while kill -0 "$engine_pid" 2>/dev/null; do
+    read -r -t 2 -u 3 || true
+    report_if_due
+done
+wait "$engine_pid" || fail "Ошибка сетевого движка ($?)."
